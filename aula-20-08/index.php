@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     exit();
 }
 
-$cor_fundo = isset($_COOKIE["cor_usuario"]) ? $_COOKIE["cor_usuario"] : "FFFFFF";
+$cor_fundo = isset($_COOKIE["cor_usuario"]) ? $_COOKIE["cor_usuario"] : "#FFFFFF";
 $idioma_salvo = isset($_COOKIE["idioma_usuario"]) ? $_COOKIE["idioma_usuario"] : "pt-br";
 ?>
 <!DOCTYPE html>
@@ -26,10 +26,10 @@ $idioma_salvo = isset($_COOKIE["idioma_usuario"]) ? $_COOKIE["idioma_usuario"] :
         <input type="color" name="cor" value="<?php echo $cor_fundo ?>"><br><br>
         <label for="idioma">Escolha o idioma</label>
         <select name="idioma">
-            <option value="pt-br">Português</option>
-            <option value="en">Inglês</option>
-            <option value="es">Espanhol</option>
-            <option value="fr">Francês</option>
+            <option value="pt-br"<?php echo $idioma_salvo == "pt-br" ? "selected" : "" ?>>Português</option>
+            <option value="en"<?php echo $idioma_salvo == "en" ? "selected" : "" ?>>Inglês</option>
+            <option value="es"<?php echo $idioma_salvo == "es" ? "selected" : "" ?>>Espanhol</option>
+            <option value="fr"<?php echo $idioma_salvo == "fr" ? "selected" : "" ?>>Francês</option>
         </select><br><br>
         <button type="submit">Aplicar</button>
     </form>

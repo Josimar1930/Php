@@ -12,4 +12,5 @@
             phpinfo();
         ?>
 </body>
+
 </html>
